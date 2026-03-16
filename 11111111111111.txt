@@ -1,0 +1,2 @@
+i want you to add economy system shop and coin system and coin buy system in
+C:\Users\Administrator\discord-moderator-bot and take emojis from C:\Users\Administrator\Pictures\emojis paths.txt
