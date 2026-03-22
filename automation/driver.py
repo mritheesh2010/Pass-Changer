@@ -5,21 +5,23 @@ from webdriver_manager.chrome import ChromeDriverManager
 import os
 import platform
 
-def create_driver(headless=True):
+def create_driver(headless=False):
 
     options = Options()
     
     if headless:
         options.add_argument("--headless=new")
     else:
-        options.add_argument("--start-minimized")
+        # Run Chrome in visible window mode so you can see and interact with it in noVNC
+        pass
     
-
+    # For headless/Xvfb environment
     options.add_argument("--disable-gpu")
     options.add_argument("--window-size=1920,1080")
     options.add_argument("--disable-blink-features=AutomationControlled")
     options.add_argument("--no-sandbox")
     options.add_argument("--disable-dev-shm-usage")
+    options.add_argument("--disable-setuid-sandbox")
     options.add_argument("--incognito")
     options.add_argument("--disable-webauthn")
     options.add_argument("--disable-features=WebAuthentication,WebAuthn")

@@ -57,6 +57,20 @@ class MainWindow(ctk.CTkFrame):
         )
         logout_button.pack(side="right", padx=10, pady=20)
 
+        # START BUTTON - PLACED AT TOP FOR VISIBILITY
+        button_frame = ctk.CTkFrame(self, fg_color="transparent")
+        button_frame.pack(fill="x", padx=20, pady=(0, 10))
+
+        self.start_button = ctk.CTkButton(
+            button_frame,
+            text="▶ START PROCESSING",
+            command=self.start_processing,
+            **{k: v for k, v in BUTTON_STYLES["success"].items() if k != "height"},
+            width=400,
+            height=45,
+            font=("Arial", 16, "bold")
+        )
+        self.start_button.pack(pady=10, fill="x")
 
         content_frame = ctk.CTkFrame(self, fg_color="transparent")
         content_frame.pack(fill="both", expand=True, padx=20, pady=10)
@@ -148,7 +162,7 @@ class MainWindow(ctk.CTkFrame):
             right_frame,
             fg_color=COLORS["bg_dark"],
             width=350,
-            height=350
+            height=250
         )
         self.account_list_frame.pack(pady=10, padx=20, fill="both", expand=True)
 
@@ -161,32 +175,14 @@ class MainWindow(ctk.CTkFrame):
         )
         self.count_label.pack(pady=(5, 20), padx=20)
 
-
-        bottom_frame = ctk.CTkFrame(self, fg_color="transparent", height=80)
-        bottom_frame.pack(fill="x", padx=20, pady=(10, 20))
-        bottom_frame.pack_propagate(False)
-
-        self.start_button = ctk.CTkButton(
-            bottom_frame,
-            text="Start Processing",
-            command=self.start_processing,
-            **{k: v for k, v in BUTTON_STYLES["success"].items() if k != "height"},
-            width=400,
-            height=50,
-            font=("Arial", 18, "bold")
-        )
-
-        self.start_button.pack(pady=15)
-
     def add_single_account(self):
         dialog = ctk.CTkToplevel(self.parent)
         dialog.title("Add Single Account")
         dialog.geometry("400x250")
         dialog.configure(fg_color=COLORS["bg_dark"])
         dialog.transient(self.parent)
-        dialog.grab_set()
-
         dialog.update_idletasks()
+        dialog.grab_set()
         x = (dialog.winfo_screenwidth() // 2) - (400 // 2)
         y = (dialog.winfo_screenheight() // 2) - (250 // 2)
         dialog.geometry(f"+{x}+{y}")

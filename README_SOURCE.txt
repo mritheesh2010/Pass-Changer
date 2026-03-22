@@ -80,10 +80,16 @@ Edit config.json with your settings:
 
 STEP 3: Run the Application
 ----------------------------
+For Windows/Local GUI:
     python run.py
 
 Or directly:
     python main.py
+
+For Headless Environments (Codespaces, Servers):
+    python run_gui.py
+
+This automatically starts the headless display services and launches the GUI.
 
 🏗️ ARCHITECTURE OVERVIEW
 ━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━

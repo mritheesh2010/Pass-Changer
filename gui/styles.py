@@ -85,6 +85,6 @@ FRAME_STYLES = {
 
 
 WINDOW_SIZE = {
-    "width": 900,
-    "height": 650
+    "width": 1200,
+    "height": 900
 }

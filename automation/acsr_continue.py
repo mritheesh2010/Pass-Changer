@@ -181,6 +181,9 @@ def continue_acsr_flow(driver, account_info, token, captcha_text, user_id, progr
             "your account is verified",
             "reset your password",
             "verified and now you just need",
+            "personal microsoft account security code",
+            "verify your account",
+            "confirm your identity",
         ]
         # Subject keywords that identify a REJECTION email — skip entirely
         REJECT_SUBJECTS = [
